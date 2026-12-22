@@ -10,6 +10,7 @@ import zipfile
 from bs4 import BeautifulSoup
 import nbformat
 from nbconvert import HTMLExporter
+from lesson_theme import themed_document
 
 HERE = Path(__file__).resolve().parent
 EDSLIB_KEYS = ["EDS ELST10 ENERGY", "EDS EXCH HL ENERGY", "EDS DEL HF ENERGY",
@@ -64,10 +65,10 @@ body.jp-Notebook{max-width:1280px;margin:0 auto!important}.eds-companion{max-wid
 <h1>What holds a molecular complex together?</h1>
 <p>Explore water, HO₂···H₂O and parallel-displaced benzene, then work through the executed Jupyter tutorial below. The diagrams use calculated reference data; moving the slider does not launch a new electronic-structure calculation.</p>
 <nav class="eds-links" aria-label="Tutorial resources">
-<a href="https://colab.research.google.com/github/rgora/eds-sapt/blob/main/EDS_and_SAPT_distance_scans.ipynb">Open in Google Colab</a>
+<a href="https://colab.research.google.com/github/rgora/eds-sapt_nb/blob/main/EDS_and_SAPT_distance_scans.ipynb">Open in Google Colab</a>
 <a href="EDS_and_SAPT_distance_scans.ipynb" download>Download the notebook</a>
 <a href="eds-sapt-tutorial.zip" download>Download notebook, code and data</a>
-<a href="https://github.com/rgora/eds-sapt">View source on GitHub</a>
+<a href="https://github.com/rgora/eds-sapt_nb">View source on GitHub</a>
 </nav>
 <h2>Explore the calculated components</h2>
 <div class="eds-controls">
@@ -120,14 +121,16 @@ document.getElementById('eds-scale').addEventListener('change',show);select.addE
 '''.replace('DATA_JSON', json.dumps(simplified, separators=(',', ':')).replace('</', '<\\/'))
     fragment = BeautifulSoup(panel, 'html.parser')
     soup.body.insert(0, fragment)
-    footer = BeautifulSoup('<footer class="eds-footer"><a href="https://colab.research.google.com/github/rgora/eds-sapt/blob/main/EDS_and_SAPT_distance_scans.ipynb">Open the editable Jupyter notebook</a> · <a href="https://huckel.pl/teaching/">More teaching resources</a></footer>', 'html.parser')
+    footer = BeautifulSoup('<footer class="eds-footer"><a href="https://colab.research.google.com/github/rgora/eds-sapt_nb/blob/main/EDS_and_SAPT_distance_scans.ipynb">Open the editable Jupyter notebook</a> · <a href="https://huckel.pl/teaching/">More teaching resources</a></footer>', 'html.parser')
     soup.body.append(footer)
+    soup = themed_document(soup, panel, str(soup.select_one("footer.eds-footer")))
+    shutil.copyfile(HERE / 'tutorial.css', output / 'tutorial.css')
     (output / 'index.html').write_text(str(soup))
-    for name in ('EDS_and_SAPT_distance_scans.ipynb', 'eds_sapt_scan.py', 'eds_sapt_reference.json', 'conda-linux-64.lock', 'sapt_dft_scan.py', 'sapt_dft_reference.json', 'stacking_scan.py', 'stacking_reference.json', 'stacking_dft_scan.py', 'stacking_dft_reference.json', 'zoom_plot.py', 'inline_geometry.py', 'README.md', 'COPYING', 'COPYING.LESSER', 'tutorial-thumbnail.png'):
+    for name in ('EDS_and_SAPT_distance_scans.ipynb', 'eds_sapt_scan.py', 'eds_sapt_reference.json', 'conda-linux-64.lock', 'sapt_dft_scan.py', 'sapt_dft_reference.json', 'stacking_scan.py', 'stacking_reference.json', 'stacking_dft_scan.py', 'stacking_dft_reference.json', 'zoom_plot.py', 'inline_geometry.py', 'README.md', 'COPYING', 'COPYING.LESSER', 'tutorial-thumbnail.png', 'tutorial.css', 'lesson_theme.py', 'render_tutorial.py', 'requirements.txt'):
         if (HERE / name).exists():
             shutil.copyfile(HERE / name, output / name)
     with zipfile.ZipFile(output / 'eds-sapt-tutorial.zip', 'w', compression=zipfile.ZIP_DEFLATED) as z:
-        for name in ('EDS_and_SAPT_distance_scans.ipynb', 'eds_sapt_scan.py', 'eds_sapt_reference.json', 'conda-linux-64.lock', 'sapt_dft_scan.py', 'sapt_dft_reference.json', 'stacking_scan.py', 'stacking_reference.json', 'stacking_dft_scan.py', 'stacking_dft_reference.json', 'zoom_plot.py', 'inline_geometry.py', 'README.md', 'COPYING', 'COPYING.LESSER', 'tutorial-thumbnail.png'):
+        for name in ('EDS_and_SAPT_distance_scans.ipynb', 'eds_sapt_scan.py', 'eds_sapt_reference.json', 'conda-linux-64.lock', 'sapt_dft_scan.py', 'sapt_dft_reference.json', 'stacking_scan.py', 'stacking_reference.json', 'stacking_dft_scan.py', 'stacking_dft_reference.json', 'zoom_plot.py', 'inline_geometry.py', 'README.md', 'COPYING', 'COPYING.LESSER', 'tutorial-thumbnail.png', 'tutorial.css', 'lesson_theme.py', 'render_tutorial.py', 'requirements.txt'):
             if (HERE / name).exists():
                 z.write(HERE / name, arcname=name)
     print('Rendered', output / 'index.html')

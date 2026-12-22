@@ -1,0 +1,28 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f5;color:#182f37;font:1rem/1.58 system-ui,sans-serif}
+main.tutorial{max-width:76rem;margin:auto;padding:clamp(.8rem,4vw,2.4rem)}
+h1,h2{font:500 clamp(1.7rem,5vw,2.45rem)/1.14 Georgia,serif;margin:0 0 1rem}
+h2{font-size:1.75rem}h3{margin:1.7rem 0 .4rem;font-size:1.15rem}
+a,summary{color:#175f8d}a:hover{text-decoration-thickness:2px}.anchor-link{display:none}
+.teaching-link{font-size:.86rem;text-decoration:none}
+.eds-companion,.lesson-section{background:white;border:1px solid #c9d5d4;border-radius:.65rem;padding:clamp(.8rem,3vw,1.6rem);margin:1.4rem 0}
+.eds-companion h1{max-width:48rem}.eds-small{font-size:.86rem;color:#48616b}
+.eds-links,.eds-controls{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;margin:1.2rem 0}
+.eds-links a{border:1px solid #aebfc2;border-radius:.35rem;padding:.4rem .65rem;text-decoration:none;background:white;font-size:.9rem}
+.eds-controls label{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.eds-controls input[type=range]{width:min(35vw,260px)}#eds-inspector{display:block;width:100%;height:auto;background:white}
+input{accent-color:#175f8d}button,select{font:inherit;color:inherit;background:white;border:1px solid #aebfc2;border-radius:.35rem;padding:.3rem .5rem;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:#175f8d}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #df934e;outline-offset:3px}
+.eds-zoom-plot>div{background:#edf5f5;border-radius:.4rem;padding:.7rem}
+.eds-zoom-plot label{white-space:nowrap}.eds-zoom-plot input{max-width:28vw}.eds-zoom-plot select{max-width:min(100%,32rem)}
+.jp-Cell{min-width:0;margin:1rem 0}.jp-MarkdownCell:first-child{margin-top:0}.jp-Cell:last-child{margin-bottom:0}
+.jp-Cell .jp-InputArea,.jp-Cell .jp-OutputArea,.jp-Cell .jp-OutputArea-child,.jp-Cell .jp-RenderedHTMLCommon{min-width:0;width:100%}
+.jp-OutputArea-output{overflow-x:auto}.jp-RenderedImage img{display:block;max-width:100%;height:auto;margin:1rem auto}
+.jp-OutputArea svg{max-width:100%;height:auto}.jp-OutputArea iframe{display:block;max-width:100%;border:0}
+.eds-code{margin:1rem 0}.eds-code>summary{cursor:pointer;padding:.5rem .7rem;border:1px solid #c9d5d4;border-radius:.35rem;font-size:.9rem}
+pre{background:#f4f6f5;border-radius:.35rem;padding:.8rem;overflow:auto;font: .84rem/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+code{font: .9em ui-monospace,SFMono-Regular,Consolas,monospace}p code,li code{background:#edf5f5;padding:.1rem .25rem;border-radius:.2rem}
+table{border-collapse:collapse;max-width:100%;font-size:.88rem;font-variant-numeric:tabular-nums;margin:1rem 0}th,td{padding:.45rem .6rem;border-bottom:1px solid #e1e9e9;vertical-align:top}th{text-align:left}tbody tr:nth-child(even){background:#f7faf9}
+mjx-container[display]{overflow-x:auto;padding:.6rem 0}blockquote{border-left:3px solid #aebfc2;padding-left:1rem;margin-left:0;color:#48616b}
+.eds-footer{margin:2rem 0;font-size:.9rem;text-align:center}
+@media(max-width:700px){main.tutorial{padding:.8rem}.lesson-section,.eds-companion{padding:1rem}.eds-controls label{width:100%}.eds-controls input[type=range]{width:50vw}.eds-links a{font-size:.84rem}.eds-zoom-plot input{max-width:30vw}h2{font-size:1.45rem}}

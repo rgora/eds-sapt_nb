@@ -3,10 +3,10 @@
 An English Jupyter tutorial with three inline structures: the water dimer (RHF),
 hydroperoxyl–water HO₂···H₂O (UHF), and parallel-displaced benzene (RHF).
 
-- [Read the tutorial and use the component/range sliders](https://rgora.github.io/eds-sapt/).
+- [Read the tutorial and use the component/range sliders](https://rgora.github.io/eds-sapt_nb/).
 - [Open the notebook](EDS_and_SAPT_distance_scans.ipynb).
-- [Open in Google Colab](https://colab.research.google.com/github/rgora/eds-sapt/blob/main/EDS_and_SAPT_distance_scans.ipynb).
-- [Download the notebook, code and calculation records](https://rgora.github.io/eds-sapt/eds-sapt-tutorial.zip).
+- [Open in Google Colab](https://colab.research.google.com/github/rgora/eds-sapt_nb/blob/main/EDS_and_SAPT_distance_scans.ipynb).
+- [Download the notebook, code and calculation records](https://rgora.github.io/eds-sapt_nb/eds-sapt-tutorial.zip).
 
 Choose **Run all**. Reference mode is self-contained: geometries, numerical results
 and calculation code are embedded in the notebook. It does not retrieve external
@@ -90,7 +90,7 @@ pip install nbconvert beautifulsoup4
 python render_tutorial.py --output site
 ```
 
-The Pages workflow publishes it at https://rgora.github.io/eds-sapt/.
+The Pages workflow publishes it at https://rgora.github.io/eds-sapt_nb/.
 The tutorial, source code and reference records follow the repository's
 LGPL-3.0-or-later licence; the S22 source and reference are attributed in the lesson.
 
