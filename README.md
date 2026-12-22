@@ -102,7 +102,7 @@ so use the published HTML tutorial or execute the notebook in Jupyter/Colab.
 ## Software and provenance
 
 This teaching repository is maintained separately from the
-[HVPT-EDS / edslib software](https://github.com/rgora/edslib).
+[edslib software](https://github.com/rgora/edslib).
 It was extracted from `edslib/tutorials` at HVPT-EDS revision
 `2cab9bb0d56c63f481ed33c63cd724cd326defef`; the calculation records and
 all numerical results are unchanged. The LGPL-3.0-or-later licence is retained
